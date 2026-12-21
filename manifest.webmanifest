@@ -3,7 +3,7 @@
   "short_name": "MX본부 BI",
   "description": "삼진식품(주) MX본부 BI",
   "lang": "ko",
-  "id": "./",
+  "id": "/samjin-bi/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
