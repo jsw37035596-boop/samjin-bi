@@ -80,14 +80,15 @@
       probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
       document.body.appendChild(probe);
       var fitH = function () {
-        var b = document.body; b.style.height = ''; b.style.bottom = '';
+        var b = document.body, r = document.documentElement; b.style.height = ''; b.style.bottom = ''; b.style.position = ''; b.style.overflow = ''; r.style.height = ''; r.style.overflow = '';
         if (window.matchMedia && !window.matchMedia('(orientation:portrait)').matches) return;
         var top = probe.offsetHeight, full = Math.max(screen.height, screen.width), lack = full - b.getBoundingClientRect().height;
-        if (top >= 20 && lack >= 20 && Math.abs(lack - top) <= 6) { b.style.bottom = 'auto'; b.style.height = full + 'px'; }
+        if (top >= 20 && lack >= 20 && Math.abs(lack - top) <= 6) { r.style.overflow = 'visible'; r.style.height = full + 'px'; b.style.overflow = 'visible'; b.style.position = 'absolute'; b.style.bottom = 'auto'; b.style.height = full + 'px'; }
       };
       fitH();
       window.addEventListener('resize', fitH);
       window.addEventListener('pageshow', fitH);
+      window.addEventListener('scroll', function () { var se = document.scrollingElement || document.documentElement; if (se.scrollTop) se.scrollTop = 0; });
       window.addEventListener('orientationchange', function () { setTimeout(fitH, 300); });
     } catch (e) {}
   })();
